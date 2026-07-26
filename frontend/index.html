@@ -3,87 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Rental Management System</title>
+    <title>RentX - Modern Property Management</title>
+    <link rel="icon" type="image/jpeg" href="./images/rentx_logo.jpg">
     <link rel="stylesheet" href="./css/styles.css">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .login-wrapper {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 400px;
-            padding: 2.5rem;
-            background: #FFFFFF;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
-            text-align: center;
-        }
-
-        .logo-placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 2rem;
-        }
-
-        .toggle-link {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin-top: 1.5rem;
-            display: block;
-        }
-        
-        .toggle-link span {
-            color: var(--primary);
-            cursor: pointer;
-            font-weight: 600;
-        }
-        
-        .toggle-link span:hover {
-            text-decoration: underline;
-        }
-        
-        #signup-form {
-            display: none;
-        }
-    </style>
 </head>
-<body class="doodle-bg">
-
-    <div class="login-wrapper">
-        <div class="login-card">
+<body>
+    <!-- Unified Landing Header -->
+    <header style="position: sticky; top: 0; z-index: 100; background: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem;">
             
-            <div class="logo-placeholder">
+            <!-- Left: Logo -->
+            <a href="index.html" class="flex items-center gap-2" style="font-size: 1.75rem; font-weight: 900; color: var(--primary); text-decoration: none; letter-spacing: -1px;">
                 <i class="fa-solid fa-box-open"></i>
+                <span>rentX</span>
+            </a>
+            
+            <!-- Right: Links & Login -->
+            <div class="flex items-center gap-6">
+                <a href="#" class="nav-link" style="color: var(--text-dark); font-weight: 600;">Features</a>
+                <a href="#" class="nav-link" style="color: var(--text-dark); font-weight: 600;">Pricing</a>
+                <a href="#" class="nav-link" style="color: var(--text-dark); font-weight: 600;">Contact</a>
+                <button id="btn-login" class="btn btn-primary" style="padding: 0.6rem 1.5rem; border-radius: 30px; font-weight: 600; box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);">Login / Sign Up</button>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-dashboard-layer"></div>
+        
+        <div class="floating-elements">
+            <div class="float-icon icon-1"><i class="fa-solid fa-house"></i></div>
+            <div class="float-icon icon-2"><i class="fa-solid fa-chart-pie"></i></div>
+            <div class="float-icon icon-3"><i class="fa-solid fa-key"></i></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">Manage Properties with <span class="text-gradient">Elegance</span></h1>
+            <p class="hero-subtitle">The ultimate production-level, highly professional corporate real estate platform. Experience the 2026 standard of property management today.</p>
+            <button class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.125rem;" onclick="document.getElementById('btn-login').click()">
+                Get Started
+                <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" style="padding: 100px 0; background-color: var(--bg-secondary); position: relative; z-index: 1;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;">Everything you need to scale</h2>
+                <p style="color: var(--text-muted); font-size: 1.125rem; max-width: 600px; margin: 0 auto;">Streamline your real estate operations with our powerful suite of tools designed for modern property managers.</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Feature 1 -->
+                <div style="background: var(--bg-main); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="width: 50px; height: 50px; border-radius: 12px; background: rgba(79, 70, 229, 0.1); display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.5rem; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Real-time Analytics</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Gain immediate insights into your property performance, occupancy rates, and revenue with our sleek dashboard.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div style="background: var(--bg-main); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="width: 50px; height: 50px; border-radius: 12px; background: rgba(16, 185, 129, 0.1); display: flex; align-items: center; justify-content: center; color: #10B981; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Tenant Portal</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Offer your tenants a seamless experience for rent payments, maintenance requests, and communication.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div style="background: var(--bg-main); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <div style="width: 50px; height: 50px; border-radius: 12px; background: rgba(14, 165, 233, 0.1); display: flex; align-items: center; justify-content: center; color: #0EA5E9; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Automated Leasing</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Digitize your entire leasing flow from applications to e-signatures, saving hours of administrative work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: #0F172A; color: white; padding: 4rem 0 2rem 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem;">
+                <div>
+                    <div class="logo" style="color: white; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-box-open" style="color: var(--primary)"></i>
+                        <span>RentX</span>
+                    </div>
+                    <p style="color: #94A3B8; margin-bottom: 1.5rem;">Modern property management for forward-thinking real estate professionals.</p>
+                </div>
+                <div>
+                    <h4 style="font-weight: 600; margin-bottom: 1.5rem;">Product</h4>
+                    <ul style="list-style: none; padding: 0; color: #94A3B8;">
+                        <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #94A3B8; text-decoration: none;">Features</a></li>
+                        <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #94A3B8; text-decoration: none;">Pricing</a></li>
+                        <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #94A3B8; text-decoration: none;">Security</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight: 600; margin-bottom: 1.5rem;">Company</h4>
+                    <ul style="list-style: none; padding: 0; color: #94A3B8;">
+                        <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #94A3B8; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #94A3B8; text-decoration: none;">Blog</a></li>
+                        <li style="margin-bottom: 0.75rem;"><a href="#" style="color: #94A3B8; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; color: #64748B; font-size: 0.875rem;">
+                <p>&copy; 2026 RentX. All rights reserved.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#" style="color: #64748B;"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" style="color: #64748B;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" style="color: #64748B;"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem;">
+                <i class="fa-solid fa-box-open" style="color: var(--primary)"></i>
                 <span>RentX</span>
             </div>
 
             <!-- Login Form -->
             <form id="login-form" onsubmit="handleLogin(event)">
-                <h2 class="text-xl font-bold mb-6">Welcome Back</h2>
+                <h2 class="text-xl font-bold mb-6 text-center">Welcome Back</h2>
                 
-                <div class="form-group" style="text-align: left;">
+                <div class="form-group">
                     <label class="form-label">Email Address</label>
                     <input type="email" id="login-email" class="form-control" placeholder="admin@rentx.com" required>
                 </div>
                 
-                <div class="form-group" style="text-align: left;">
+                <div class="form-group">
                     <label class="form-label">Password</label>
                     <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
                 </div>
                 
-                <button type="submit" class="btn btn-primary btn-block mt-4" style="height: 44px;">
+                <button type="submit" class="btn btn-primary btn-block mt-4" style="height: 48px;">
                     Login
                 </button>
                 
@@ -97,36 +168,36 @@
 
             <!-- Sign Up Form -->
             <form id="signup-form" onsubmit="handleSignup(event)">
-                <h2 class="text-xl font-bold mb-6">Create Account</h2>
+                <h2 class="text-xl font-bold mb-6 text-center">Create Account</h2>
                 
                 <div style="display: flex; gap: 1rem;">
-                    <div class="form-group" style="text-align: left; flex: 1;">
+                    <div class="form-group" style="flex: 1;">
                         <label class="form-label">First Name</label>
-                        <input type="text" class="form-control" placeholder="kavy" required id="signup-firstname">
+                        <input type="text" class="form-control" placeholder="John" required id="signup-firstname">
                     </div>
                     
-                    <div class="form-group" style="text-align: left; flex: 1;">
+                    <div class="form-group" style="flex: 1;">
                         <label class="form-label">Last Name</label>
-                        <input type="text" class="form-control" placeholder="patel" required id="signup-lastname">
+                        <input type="text" class="form-control" placeholder="Doe" required id="signup-lastname">
                     </div>
                 </div>
 
-                <div class="form-group" style="text-align: left;">
+                <div class="form-group">
                     <label class="form-label">Email ID</label>
-                    <input type="email" class="form-control" placeholder="kavy@example.com" required id="signup-email">
+                    <input type="email" class="form-control" placeholder="john@example.com" required id="signup-email">
                 </div>
                 
-                <div class="form-group" style="text-align: left;">
+                <div class="form-group">
                     <label class="form-label">Password</label>
                     <input type="password" class="form-control" placeholder="••••••••" required id="signup-password">
                 </div>
 
-                <div class="form-group" style="text-align: left;">
+                <div class="form-group">
                     <label class="form-label">Confirm Password</label>
                     <input type="password" class="form-control" placeholder="••••••••" required id="signup-confirm-password">
                 </div>
                 
-                <button type="submit" class="btn btn-primary btn-block mt-4" style="height: 44px;">
+                <button type="submit" class="btn btn-primary btn-block mt-4" style="height: 48px;">
                     Sign Up
                 </button>
                 
@@ -134,12 +205,12 @@
                     Already have an account? <span onclick="toggleForms()">Login</span>
                 </div>
             </form>
-
         </div>
     </div>
 
     <script src="./js/api.js"></script>
     <script src="./js/main.js"></script>
+    <script src="./js/home.js"></script>
     <script>
         function toggleForms() {
             const loginForm = document.getElementById('login-form');
@@ -169,7 +240,6 @@
                     window.location.href = './pages/customer/home.html';
                 }
             } catch (err) {
-                // Handled by apiFetch showToast, but can also alert
                 console.error("Login failed:", err);
             }
         }
@@ -184,7 +254,11 @@
             const lastName = document.getElementById('signup-lastname').value;
             
             if (password !== confirmPassword) {
-                showToast('Passwords do not match!', 'error');
+                if(typeof showToast === 'function') {
+                    showToast('Passwords do not match!', 'error');
+                } else {
+                    alert('Passwords do not match!');
+                }
                 return;
             }
 

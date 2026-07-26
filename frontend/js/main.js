@@ -18,6 +18,10 @@ async function apiFetch(endpoint, options = {}) {
     // const token = localStorage.getItem('token');
     // if (token) headers['Authorization'] = `Bearer ${token}`;
 
+    if (options.body instanceof FormData) {
+        delete headers['Content-Type'];
+    }
+
     const fetchOptions = {
         ...options,
         headers

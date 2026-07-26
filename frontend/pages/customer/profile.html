@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - RentX</title>
+    <link rel="icon" type="image/jpeg" href="../../images/rentx_logo.jpg">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="home.html" class="flex items-center gap-2" style="font-size: 1.25rem; font-weight: 700;">
+                <i class="fa-solid fa-box-open" style="color: var(--primary);"></i>
+                <span>RentX</span>
+            </a>
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Rentals</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="cart.html" style="position: relative; color: var(--text-dark);">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="cart-badge badge-orange" style="position: absolute; top: -8px; right: -8px; font-size: 0.65rem; padding: 2px 6px; display: none;">0</span>
+                </a>
+                <div class="user-menu" style="position: relative;">
+                    <a href="profile.html" class="btn btn-outline" style="border: none; padding: 0.5rem; text-decoration: none;">
+                        <i class="fa-solid fa-user" id="nav-user-icon"></i> <span class="user-name-display ml-2">Account</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container flex justify-center items-center" style="padding-top: 8rem; padding-bottom: 4rem; min-height: 100vh;">
+        <div class="card" style="width: 100%; max-width: 600px; padding: 3rem;">
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="width: 120px; height: 120px; border-radius: 50%; background: var(--bg-main); margin: 0 auto 1.5rem auto; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 4px solid var(--primary); box-shadow: var(--shadow-sm);">
+                    <img id="profilePreviewImg" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    <i id="profilePlaceholderIcon" class="fa-solid fa-user text-5xl text-muted"></i>
+                </div>
+                <h3 class="font-bold text-3xl user-name-display">Your Account</h3>
+                <p class="text-muted text-lg mt-1" id="userEmailDisplay">Loading...</p>
+            </div>
+            
+            <form id="userProfileForm" onsubmit="saveUserProfile(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="profileName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Profile Photo URL (Optional)</label>
+                    <input type="url" id="profilePhotoUrl" class="form-control" placeholder="https://..." onchange="updateProfilePreview()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">GST Number <span class="text-sm text-muted font-normal">(Optional, for B2B)</span></label>
+                    <input type="text" id="profileGst" class="form-control" placeholder="e.g. 22AAAAA0000A1Z5">
+                </div>
+                
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 2rem 0;" />
+                
+                <h4 class="font-bold mb-4 text-sm text-muted text-left uppercase tracking-wider">My Activity</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <a href="orders.html" class="btn btn-glass" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; gap: 0.5rem;">
+                        <i class="fa-solid fa-clock-rotate-left text-2xl" style="color: var(--primary);"></i>
+                        <span class="font-semibold text-sm">Purchases & Returns</span>
+                    </a>
+                    <a href="invoice.html" class="btn btn-glass" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; gap: 0.5rem;">
+                        <i class="fa-solid fa-file-invoice-dollar text-2xl" style="color: var(--primary);"></i>
+                        <span class="font-semibold text-sm">My Invoices</span>
+                    </a>
+                </div>
+                
+                <div class="flex gap-4 mt-8">
+                    <button type="button" class="btn btn-glass" style="flex: 1;" onclick="logout()">
+                        <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> Log Out
+                    </button>
+                    <button type="submit" class="btn btn-primary" style="flex: 2;">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load user data on page load
+            const userDataStr = localStorage.getItem('user');
+            if (userDataStr) {
+                const userData = JSON.parse(userDataStr);
+                
+                // Update Nav Icon
+                if (userData.profile_photo) {
+                    const icon = document.getElementById('nav-user-icon');
+                    if (icon) {
+                        icon.outerHTML = `<img id="nav-user-icon" src="${userData.profile_photo}" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover; display: inline-block; vertical-align: middle;">`;
+                    }
+                }
+
+                // Populate Form Fields
+                document.getElementById('userEmailDisplay').textContent = userData.email || '';
+                document.getElementById('profileName').value = userData.name || '';
+                document.getElementById('profilePhotoUrl').value = userData.profile_photo || '';
+                document.getElementById('profileGst').value = userData.gst_no || '';
+                
+                // Update UI elements across page
+                document.querySelectorAll('.user-name-display').forEach(el => {
+                    if (el.tagName !== 'H3') el.textContent = userData.name;
+                });
+                
+                updateProfilePreview();
+            } else {
+                window.location.href = '../../index.html'; // Redirect to login if not authenticated
+            }
+        });
+
+        function updateProfilePreview() {
+            const url = document.getElementById('profilePhotoUrl').value;
+            const img = document.getElementById('profilePreviewImg');
+            const icon = document.getElementById('profilePlaceholderIcon');
+            if (url) {
+                img.src = url;
+                img.style.display = 'block';
+                icon.style.display = 'none';
+            } else {
+                img.style.display = 'none';
+                icon.style.display = 'block';
+            }
+        }
+
+        async function saveUserProfile(e) {
+            e.preventDefault();
+            const userDataStr = localStorage.getItem('user');
+            if (!userDataStr) return;
+            const userData = JSON.parse(userDataStr);
+            
+            const updateData = {
+                id: userData.id,
+                name: document.getElementById('profileName').value,
+                profile_photo: document.getElementById('profilePhotoUrl').value,
+                gst_no: document.getElementById('profileGst').value
+            };
+            
+            try {
+                // Call actual API method if it exists, or just update local storage for now
+                if(window.RentXAPI && typeof window.RentXAPI.updateProfile === 'function') {
+                    await window.RentXAPI.updateProfile(updateData);
+                }
+                
+                // Update local storage
+                userData.name = updateData.name;
+                userData.profile_photo = updateData.profile_photo;
+                userData.gst_no = updateData.gst_no;
+                localStorage.setItem('user', JSON.stringify(userData));
+                
+                // Update UI elements across page
+                document.querySelectorAll('.user-name-display').forEach(el => {
+                    if (el.tagName !== 'H3') el.textContent = userData.name;
+                });
+                
+                if(typeof showToast === 'function') {
+                    showToast('Profile updated successfully!');
+                } else {
+                    alert('Profile updated successfully!');
+                }
+                
+                window.location.reload(); // Refresh to apply photo in header
+            } catch (err) {
+                alert('Failed to update profile: ' + err.message);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = '../../index.html';
+        }
+    </script>
+</body>
+</html>

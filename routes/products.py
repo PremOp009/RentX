@@ -98,10 +98,27 @@ def get_product(product_id):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+import os
+from werkzeug.utils import secure_filename
+from flask import Blueprint, jsonify, request, current_app
+
 @products_bp.route('/', methods=['POST'])
 def add_product():
     """Add a new product"""
-    data = request.json
+    if request.is_json:
+        data = request.json
+    else:
+        data = request.form.to_dict()
+        
+    image_url = data.get('image', '')
+    if 'image_file' in request.files:
+        file = request.files['image_file']
+        if file.filename != '':
+            filename = secure_filename(file.filename)
+            upload_folder = os.path.join(current_app.root_path, 'static', 'uploads', 'products')
+            os.makedirs(upload_folder, exist_ok=True)
+            file.save(os.path.join(upload_folder, filename))
+            image_url = f"/static/uploads/products/{filename}"
     try:
         product_id = str(uuid.uuid4())
         variant_id = str(uuid.uuid4())
@@ -146,6 +163,13 @@ def add_product():
                 (str(uuid.uuid4()), variant_id, warehouse_id, stock, stock),
                 commit=True
             )
+        # 4. Add Image if provided
+        if image_url:
+            execute_query(
+                "INSERT INTO product_images (id, product_id, image_url, is_primary) VALUES (%s, %s, %s, True)",
+                (str(uuid.uuid4()), product_id, image_url),
+                commit=True
+            )
             
         return jsonify({"message": "Product created successfully", "id": product_id}), 201
     except Exception as e:
@@ -155,8 +179,17 @@ def add_product():
 def delete_product(product_id):
     """Delete a product by ID"""
     try:
-        # Note: In a real DB with foreign keys, you may need to delete variants/inventory first,
-        # or rely on ON DELETE CASCADE. Assuming cascade is set up based on the schema.
+        # Get variants to delete their inventory
+        variants = execute_query("SELECT id FROM product_variants WHERE product_id = %s", (product_id,), fetchall=True)
+        if variants:
+            for variant in variants:
+                execute_query("DELETE FROM inventory WHERE variant_id = %s", (variant['id'],), commit=True)
+        
+        # Delete related tables
+        execute_query("DELETE FROM product_variants WHERE product_id = %s", (product_id,), commit=True)
+        execute_query("DELETE FROM product_images WHERE product_id = %s", (product_id,), commit=True)
+        
+        # Finally delete the product
         execute_query("DELETE FROM products WHERE id = %s", (product_id,), commit=True)
         return jsonify({"success": True, "message": "Product deleted successfully"}), 200
     except Exception as e:
@@ -165,7 +198,20 @@ def delete_product(product_id):
 @products_bp.route('/<product_id>', methods=['PUT'])
 def update_product(product_id):
     """Update a product by ID"""
-    data = request.json
+    if request.is_json:
+        data = request.json
+    else:
+        data = request.form.to_dict()
+        
+    image_url = data.get('image', '')
+    if 'image_file' in request.files:
+        file = request.files['image_file']
+        if file.filename != '':
+            filename = secure_filename(file.filename)
+            upload_folder = os.path.join(current_app.root_path, 'static', 'uploads', 'products')
+            os.makedirs(upload_folder, exist_ok=True)
+            file.save(os.path.join(upload_folder, filename))
+            image_url = f"/static/uploads/products/{filename}"
     try:
         # Check if product exists
         existing = execute_query("SELECT id FROM products WHERE id = %s", (product_id,), fetch=True)
@@ -221,12 +267,12 @@ def update_product(product_id):
                     )
             
         # Update image if provided
-        if data.get('image'):
+        if image_url:
             img_exists = execute_query("SELECT id FROM product_images WHERE product_id = %s LIMIT 1", (product_id,), fetch=True)
             if img_exists:
-                execute_query("UPDATE product_images SET image_url = %s WHERE product_id = %s", (data.get('image'), product_id), commit=True)
+                execute_query("UPDATE product_images SET image_url = %s WHERE product_id = %s", (image_url, product_id), commit=True)
             else:
-                execute_query("INSERT INTO product_images (id, product_id, image_url, is_primary) VALUES (%s, %s, %s, True)", (str(uuid.uuid4()), product_id, data.get('image')), commit=True)
+                execute_query("INSERT INTO product_images (id, product_id, image_url, is_primary) VALUES (%s, %s, %s, True)", (str(uuid.uuid4()), product_id, image_url), commit=True)
             
         return jsonify({"success": True, "message": "Product updated successfully"}), 200
     except Exception as e:

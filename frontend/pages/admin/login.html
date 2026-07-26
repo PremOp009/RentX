@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - RentX</title>
+    <link rel="icon" type="image/jpeg" href="../../images/rentx_logo.jpg">
     <link rel="stylesheet" href="../../css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -19,10 +20,13 @@
             width: 100%;
             max-width: 400px;
             padding: 2.5rem;
-            background: #FFFFFF;
+            
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
             text-align: center;
+            border: 1px solid rgba(255, 122, 0, 0.15);
             border-top: 4px solid var(--primary);
         }
 
@@ -42,7 +46,8 @@
         }
     </style>
 </head>
-<body class="doodle-bg">
+<body>
+    
 
     <div class="login-wrapper">
         <div class="login-card">
@@ -85,5 +90,9 @@
             window.location.href = './dashboard.html';
         }
     </script>
+
+    
+    
+    
 </body>
 </html>

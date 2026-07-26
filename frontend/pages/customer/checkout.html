@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - RentX</title>
+    <link rel="icon" type="image/jpeg" href="../../images/rentx_logo.jpg">
     <link rel="stylesheet" href="../../css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -15,7 +16,7 @@
         }
 
         .checkout-form-container {
-            background: #FFF;
+             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); color: var(--text-dark);
             border-radius: var(--radius-lg);
             border: 1px solid var(--border-color);
             padding: 2rem;
@@ -56,6 +57,7 @@
     </style>
 </head>
 <body>
+    
 
     <!-- Navbar -->
     <nav class="navbar">
@@ -88,8 +90,22 @@
         <form class="checkout-grid" id="checkout-form" onsubmit="handleCheckout(event)">
             <!-- Billing / Shipping Form -->
             <div class="checkout-form-container">
-                <h2 class="text-xl font-bold mb-6">Delivery Details</h2>
+                <h2 class="text-xl font-bold mb-6">Fulfillment Details</h2>
                 
+                <div class="form-group mb-6">
+                    <label class="form-label font-bold mb-2">Select Fulfillment Method</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <label class="btn btn-outline" style="flex: 1; position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 1rem; border-color: var(--primary); background: rgba(255, 122, 0, 0.1);" id="lbl-delivery">
+                            <input type="radio" name="fulfillment" value="delivery" checked style="display: none;" onchange="toggleAddressFields()"> 
+                            <i class="fa-solid fa-truck" style="margin-right: 0.5rem; font-size: 1.25rem;"></i> <span class="font-bold">Delivery</span>
+                        </label>
+                        <label class="btn btn-outline" style="flex: 1; position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 1rem;" id="lbl-pickup">
+                            <input type="radio" name="fulfillment" value="pickup" style="display: none;" onchange="toggleAddressFields()"> 
+                            <i class="fa-solid fa-store" style="margin-right: 0.5rem; font-size: 1.25rem;"></i> <span class="font-bold">Store Pick-up</span>
+                        </label>
+                    </div>
+                </div>
+
                 <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
                     <div class="form-group mb-0" style="flex: 1;">
                         <label class="form-label">Full Name</label>
@@ -101,25 +117,27 @@
                     </div>
                 </div>
                 
-                <div class="form-group">
-                    <label class="form-label">Address</label>
-                    <input type="text" class="form-control" id="co-address" placeholder="123 Main St, Apartment 4B" required>
-                </div>
-
-                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
-                    <div class="form-group mb-0" style="flex: 2;">
-                        <label class="form-label">City</label>
-                        <input type="text" class="form-control" id="co-city" placeholder="Mumbai" required>
+                <div id="address-fields">
+                    <div class="form-group">
+                        <label class="form-label">Delivery Address</label>
+                        <input type="text" class="form-control" id="co-address" placeholder="123 Main St, Apartment 4B" required>
                     </div>
-                    <div class="form-group mb-0" style="flex: 1;">
-                        <label class="form-label">Zip Code</label>
-                        <input type="text" class="form-control" id="co-zip" placeholder="400001" required>
-                    </div>
-                </div>
 
-                <div class="form-group">
-                    <label class="form-label">Country</label>
-                    <input type="text" class="form-control" id="co-country" placeholder="India" required>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="form-group mb-0" style="flex: 2;">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" id="co-city" placeholder="Mumbai" required>
+                        </div>
+                        <div class="form-group mb-0" style="flex: 1;">
+                            <label class="form-label">Zip Code</label>
+                            <input type="text" class="form-control" id="co-zip" placeholder="400001" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Country</label>
+                        <input type="text" class="form-control" id="co-country" placeholder="India" required>
+                    </div>
                 </div>
             </div>
 
@@ -127,7 +145,7 @@
             <div class="summary-card">
                 <h3 class="font-bold mb-4">Order Summary</h3>
                 
-                <div id="checkout-items" class="mb-4" style="background: #FFF; padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div id="checkout-items" class="mb-4" style=" backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); color: var(--text-dark); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
                     <!-- Injected via JS -->
                 </div>
 
@@ -155,6 +173,33 @@
             const user = JSON.parse(localStorage.getItem('user'));
             if (user && user.name) {
                 document.getElementById('co-name').value = user.name;
+            }
+        }
+        
+        function toggleAddressFields() {
+            const fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
+            const addressFields = document.getElementById('address-fields');
+            const lblDelivery = document.getElementById('lbl-delivery');
+            const lblPickup = document.getElementById('lbl-pickup');
+            
+            const reqInputs = ['co-address', 'co-city', 'co-zip', 'co-country'];
+            
+            if (fulfillment === 'pickup') {
+                addressFields.style.display = 'none';
+                reqInputs.forEach(id => document.getElementById(id).removeAttribute('required'));
+                
+                lblPickup.style.borderColor = 'var(--primary)';
+                lblPickup.style.background = 'rgba(255, 122, 0, 0.1)';
+                lblDelivery.style.borderColor = 'var(--border-color)';
+                lblDelivery.style.background = 'transparent';
+            } else {
+                addressFields.style.display = 'block';
+                reqInputs.forEach(id => document.getElementById(id).setAttribute('required', 'true'));
+                
+                lblDelivery.style.borderColor = 'var(--primary)';
+                lblDelivery.style.background = 'rgba(255, 122, 0, 0.1)';
+                lblPickup.style.borderColor = 'var(--border-color)';
+                lblPickup.style.background = 'transparent';
             }
         }
 
@@ -310,5 +355,9 @@
             }
         }
     </script>
+
+    
+    
+    
 </body>
 </html>

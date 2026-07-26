@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rentals & Invoices - RentX</title>
+    <link rel="icon" type="image/jpeg" href="../../images/rentx_logo.jpg">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="home.html" class="flex items-center gap-2" style="font-size: 1.25rem; font-weight: 700;">
+                <i class="fa-solid fa-box-open" style="color: var(--primary);"></i>
+                <span>RentX</span>
+            </a>
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Rentals</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="home.html" class="btn btn-outline" style="border: none; padding: 0.5rem;">
+                    <i class="fa-solid fa-arrow-left"></i> <span class="ml-2">Back to Home</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+        <h2 class="text-2xl font-bold mb-6">My Purchases & Active Rentals</h2>
+        
+        <div class="card p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">Sony A7S III Camera Kit</h3>
+                <span class="badge badge-orange" style="font-size: 0.85rem;"><i class="fa-solid fa-clock mr-1"></i> Active Rental</span>
+            </div>
+            <p class="text-muted mb-2">Order #RX-2023-8891 • Rented on Jul 18, 2026</p>
+            
+            <div style=" padding: 1rem; border-radius: var(--radius-md); border: 1px solid rgba(255,122,0,0.2); margin: 1rem 0;">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-muted mb-1">Return Time Due</p>
+                        <p class="font-bold text-xl" style="color: var(--primary);">Tomorrow, 5:00 PM</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" onclick="alert('Return instructions sent to your email.')">Schedule Pickup</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between items-center mt-4 pt-4" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <span class="font-semibold">Total: ₹3500</span>
+                <a href="invoice.html" class="btn btn-outline text-sm"><i class="fa-solid fa-file-invoice-dollar mr-1"></i> View Invoice</a>
+            </div>
+        </div>
+        
+        <div class="card p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">Bosch Heavy Duty Drill</h3>
+                <span class="badge badge-green" style="font-size: 0.85rem;"><i class="fa-solid fa-check mr-1"></i> Returned</span>
+            </div>
+            <p class="text-muted mb-2">Order #RX-2023-8102 • Rented on Jun 05, 2026</p>
+            
+            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: var(--radius-md); margin: 1rem 0;">
+                <p class="text-sm text-muted">Returned successfully on Jun 07, 2026 at 10:15 AM. Equipment condition verified.</p>
+            </div>
+            
+            <div class="flex justify-between items-center mt-4 pt-4" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <span class="font-semibold">Total: ₹800</span>
+                <a href="invoice.html" class="btn btn-outline text-sm"><i class="fa-solid fa-file-invoice-dollar mr-1"></i> View Invoice</a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/main.js"></script>
+    
+    
+    
+    
+</body>
+</html>

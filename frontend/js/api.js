@@ -19,7 +19,7 @@ window.RentXAPI = {
     updateProduct: async (id, data) => {
         return await apiFetch(`/products/${id}`, {
             method: 'PUT',
-            body: JSON.stringify(data)
+            body: data instanceof FormData ? data : JSON.stringify(data)
         });
     },
     

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - RentX</title>
+    <link rel="icon" type="image/jpeg" href="../../images/rentx_logo.jpg">
     <link rel="stylesheet" href="../../css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -69,7 +70,7 @@
         }
         
         .kpi-card {
-            background: #FFF;
+             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); color: var(--text-dark);
             padding: 1.5rem;
             border-radius: var(--radius-md);
             border: 1px solid var(--border-color);
@@ -95,7 +96,7 @@
         }
         
         .chart-card {
-            background: #FFF;
+             backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); color: var(--text-dark);
             padding: 1.5rem;
             border-radius: var(--radius-md);
             border: 1px solid var(--border-color);
@@ -105,7 +106,7 @@
         /* SPA Styles */
         .d-none { display: none !important; }
         .table-responsive { overflow-x: auto; }
-        .admin-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .admin-table { width: 100%; border-collapse: collapse;  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); color: var(--text-dark); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
         .admin-table th, .admin-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
         .admin-table th { background: var(--bg-main); font-weight: 600; color: var(--text-dark); }
         .admin-table tr:last-child td { border-bottom: none; }
@@ -147,6 +148,7 @@
     </style>
 </head>
 <body>
+    
 
     <div class="admin-layout">
         <!-- Sidebar -->
@@ -344,6 +346,8 @@
                             <option value="Tools">Tools</option>
                             <option value="Events">Events</option>
                             <option value="Sports">Sports</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Vehicles">Vehicles</option>
                             <option value="Other">Other</option>
                         </select>
                     </div>
@@ -373,8 +377,8 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Image URL</label>
-                    <input type="url" id="newProdImage" class="form-control" placeholder="https://..." required>
+                    <label>Upload Image</label>
+                    <input type="file" id="newProdImage" class="form-control" accept="image/*" required>
                 </div>
                 <div class="flex justify-end gap-2 mt-4">
                     <button type="button" class="btn btn-outline" onclick="closeAddProductModal()">Cancel</button>
@@ -405,6 +409,8 @@
                             <option value="Tools">Tools</option>
                             <option value="Events">Events</option>
                             <option value="Sports">Sports</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Vehicles">Vehicles</option>
                             <option value="Other">Other</option>
                         </select>
                     </div>
@@ -434,8 +440,8 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Image URL</label>
-                    <input type="url" id="editProdImage" class="form-control" placeholder="https://..." required>
+                    <label>Upload Image (Leave blank to keep existing)</label>
+                    <input type="file" id="editProdImage" class="form-control" accept="image/*">
                 </div>
                 <div class="flex justify-end gap-2 mt-4">
                     <button type="button" class="btn btn-outline" onclick="closeEditProductModal()">Cancel</button>
@@ -744,32 +750,26 @@
         async function submitNewProduct(e) {
             e.preventDefault();
             
-            const name = document.getElementById('newProdName').value;
-            const category = document.getElementById('newProdCategory').value;
-            const priceDay = parseInt(document.getElementById('newProdPriceDay').value) || 0;
-            const priceWeek = parseInt(document.getElementById('newProdPriceWeek').value) || 0;
-            const priceMonth = parseInt(document.getElementById('newProdPriceMonth').value) || 0;
-            const stock = parseInt(document.getElementById('newProdStock').value) || 0;
-            const securityDeposit = parseInt(document.getElementById('newProdSecurityDeposit').value) || 0;
-            const image = document.getElementById('newProdImage').value;
+            const formData = new FormData();
+            formData.append('name', document.getElementById('newProdName').value);
+            formData.append('category', document.getElementById('newProdCategory').value);
+            formData.append('pricePerDay', document.getElementById('newProdPriceDay').value || 0);
+            formData.append('weeklyPrice', document.getElementById('newProdPriceWeek').value || 0);
+            formData.append('monthlyPrice', document.getElementById('newProdPriceMonth').value || 0);
+            formData.append('stock', document.getElementById('newProdStock').value || 0);
+            formData.append('securityDeposit', document.getElementById('newProdSecurityDeposit').value || 0);
+            formData.append('description', 'Newly added item.');
             
-            const newProduct = {
-                name: name,
-                category: category,
-                description: 'Newly added item.',
-                pricePerDay: priceDay,
-                weeklyPrice: priceWeek,
-                monthlyPrice: priceMonth,
-                securityDeposit: securityDeposit,
-                image: image,
-                stock: stock
-            };
+            const imageFile = document.getElementById('newProdImage').files[0];
+            if (imageFile) {
+                formData.append('image_file', imageFile);
+            }
             
             try {
                 // Add to database
                 await apiFetch('/products/', {
                     method: 'POST',
-                    body: JSON.stringify(newProduct)
+                    body: formData
                 });
                 
                 // Reload table and close modal
@@ -817,28 +817,22 @@
             e.preventDefault();
             
             const id = document.getElementById('editProdId').value;
-            const name = document.getElementById('editProdName').value;
-            const category = document.getElementById('editProdCategory').value;
-            const priceDay = parseInt(document.getElementById('editProdPriceDay').value) || 0;
-            const priceWeek = parseInt(document.getElementById('editProdPriceWeek').value) || 0;
-            const priceMonth = parseInt(document.getElementById('editProdPriceMonth').value) || 0;
-            const stock = parseInt(document.getElementById('editProdStock').value) || 0;
-            const securityDeposit = parseInt(document.getElementById('editProdSecurityDeposit').value) || 0;
-            const image = document.getElementById('editProdImage').value;
+            const formData = new FormData();
+            formData.append('name', document.getElementById('editProdName').value);
+            formData.append('category', document.getElementById('editProdCategory').value);
+            formData.append('pricePerDay', document.getElementById('editProdPriceDay').value || 0);
+            formData.append('weeklyPrice', document.getElementById('editProdPriceWeek').value || 0);
+            formData.append('monthlyPrice', document.getElementById('editProdPriceMonth').value || 0);
+            formData.append('stock', document.getElementById('editProdStock').value || 0);
+            formData.append('securityDeposit', document.getElementById('editProdSecurityDeposit').value || 0);
             
-            const updateData = {
-                name: name,
-                category: category,
-                pricePerDay: priceDay,
-                weeklyPrice: priceWeek,
-                monthlyPrice: priceMonth,
-                securityDeposit: securityDeposit,
-                image: image,
-                stock: stock
-            };
+            const imageFile = document.getElementById('editProdImage').files[0];
+            if (imageFile) {
+                formData.append('image_file', imageFile);
+            }
             
             try {
-                await window.RentXAPI.updateProduct(id, updateData);
+                await window.RentXAPI.updateProduct(id, formData);
                 loadProducts();
                 closeEditProductModal();
                 showToast('Product updated successfully!');
@@ -930,5 +924,9 @@
 
 
     </script>
+
+    
+    
+    
 </body>
 </html>
